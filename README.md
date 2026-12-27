@@ -1,12 +1,12 @@
 # Civicflow
 
+*(Built for a hackathon and not maintained well enough.)*
+
 Civicflow prepares public monthly Aadhaar enrolment and update extracts for district comparison. It publishes a Power BI report, keeps the cleaned tables private, and exposes a slim authenticated API.
 
 This is an independent college project. It is not an official UIDAI service, and it does not handle personal Aadhaar records.
 
-Live site: [https://uidai.sreecharandesu.in](https://uidai.sreecharandesu.in)
-
-The site runs on Vercel behind that custom domain. The dashboard is at `/dashboard`, the notes are at `/docs`, and `/api/health` reports the running mode. This public site does not use a database.
+The dashboard is at `/dashboard`, the notes are at `/docs`, and `/api/health` reports the running mode. The public site does not use a database.
 
 ## Run locally
 
