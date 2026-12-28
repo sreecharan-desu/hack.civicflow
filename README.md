@@ -60,7 +60,7 @@ The dataset routes also need `GH_PAT` with read access to the private storage re
 
 ## Deploy
 
-The Vercel project that serves this repository is `uidai-daily-data-sync`. Set the variables below in that project.
+The public deployment of this project has been retired, so run it locally (see [Run locally](#run-locally)) or deploy it to your own Vercel project and set the variables below there.
 
 Vercel hosts the public site and the slim FastAPI process. The homepage, report, and notes are static files in `public/`. They stay available even when dataset credentials are absent. In that case the API starts in demo mode: `/api/health` returns `mode: demo`, and CSV routes stay closed.
 
@@ -87,7 +87,7 @@ Set these in the Vercel project only when the matching feature is required. Do n
 | Name | Required for | Notes |
 | --- | --- | --- |
 | `CLIENT_API_KEY` | Authenticated CSV routes | Clients send this value in the `x-api-key` header. |
-| `GH_PAT` | Streaming private release assets | Token with read access to `sreecharan-desu/uidai-data-storage`. `GH_TOKEN` is accepted as an alias. |
+| `GH_PAT` | Streaming private release assets | Token with read access to your own private storage repository that holds the `dataset-raw` and `dataset-latest` releases. `GH_TOKEN` is accepted as an alias. |
 | `DATA_GOV_API_KEY` | GitHub Actions download job | Not used by the Vercel function. |
 | `CORS_ORIGINS` | Extra browser origins | Comma-separated. `*` is ignored. |
 | `KILL_SWITCH` | Emergency pause | Set to `true` to return HTTP 503. |
