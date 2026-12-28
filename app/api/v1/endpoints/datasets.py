@@ -1,3 +1,4 @@
+import os
 from fastapi import APIRouter, HTTPException, Depends
 from fastapi.responses import StreamingResponse
 import httpx
@@ -8,7 +9,7 @@ from app.dependencies import validate_api_key
 router = APIRouter()
 
 # Config
-STORAGE_REPO = "sreecharan-desu/uidai-data-storage"
+STORAGE_REPO = os.getenv("STORAGE_REPO") or "your-org/your-storage-repo"
 GH_PAT = github_token()
 
 # Dataset Maps

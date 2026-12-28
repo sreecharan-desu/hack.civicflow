@@ -6,11 +6,10 @@ from pydantic import BaseModel
 
 load_dotenv()
 
-# Same-origin dashboard hosts: local uvicorn/Docker and the live site.
+# Same-origin dashboard hosts: local uvicorn and Docker.
 DEFAULT_CORS_ORIGINS = (
     "http://localhost:8000",
     "http://127.0.0.1:8000",
-    "https://uidai.sreecharandesu.in",
 )
 
 
