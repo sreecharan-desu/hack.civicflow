@@ -1,6 +1,8 @@
 node_modules
 dist
 .env
+.env.*
+!.env.example
 .DS_Store
 coverage
 .vercel
@@ -20,6 +22,10 @@ public/datasets/master_parts/*.csv
 
 # Allow keeping the empty structure or small configs if needed, but blocking data
 __pycache__/
+*.egg-info/
+build/
+.coverage
+htmlcov/
 
 # Allow small CSV fixtures for tests
 !tests/

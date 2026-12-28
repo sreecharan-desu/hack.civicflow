@@ -24,7 +24,7 @@ Docker, if you prefer it:
 
 ```sh
 cp .env.example .env
-docker-compose up --build
+docker compose up --build
 ```
 
 Leave the secret fields in `.env` blank for a local dashboard.
@@ -33,6 +33,7 @@ Leave the secret fields in `.env` blank for a local dashboard.
 
 ```sh
 ruff check .
+ruff format --check .
 pytest -q
 ```
 
@@ -53,7 +54,7 @@ That writes git-ignored files under `data/`. Never write data under `public/`; e
 
 - Keep changes focused, and describe what you changed and how you tested it.
 - Follow the existing style: Python, FastAPI, pandas, no extra services for local work.
-- `ruff check .` and `pytest -q` must pass.
+- `ruff check .`, `ruff format --check .`, and `pytest -q` must pass.
 - Keep production secrets, release uploads, and live data.gov.in calls out of contributor workflows.
 - Update `CHANGELOG.md` under Unreleased when the change is visible to users.
 

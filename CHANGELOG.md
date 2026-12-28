@@ -7,6 +7,9 @@ This repository does not publish version tags yet; unreleased notes collect chan
 ## [Unreleased]
 
 ### Security
+- Documented a MongoDB Atlas credential that remains in git history, with rotation steps in `docs/security-remediation.md`.
+- `.env.*` files are now ignored by git and left out of Docker images.
+- Workflows use a read-only `GITHUB_TOKEN`.
 - Fixed an unauthenticated file read: a path such as `//etc/passwd` returned files from outside `public/`. The route now serves page assets inside `public/` only.
 - Pipeline inputs and outputs moved from `public/` to `data/`, so local and container runs no longer publish them.
 
@@ -17,7 +20,11 @@ This repository does not publish version tags yet; unreleased notes collect chan
 - README clone instructions now point at `hack.civicflow`.
 - `/dashboard/` now serves the same dashboard page as `/dashboard`.
 
+### Changed
+- CI tests Python 3.11 and 3.12, checks formatting, and uses current action versions.
+
 ### Added
+- API route reference in the README.
 - Deploy notes, a slim runtime requirement set, `/api/health`, and a demo mode for missing storage or client credentials.
 - Homepage, notes page, and empty, loading, and error states for the Power BI report.
 - CORS no longer allows every origin. Browser reads are limited to `http://localhost:8000`, `http://127.0.0.1:8000`, and `https://uidai.sreecharandesu.in`. Credentialed wildcard CORS stays off.

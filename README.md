@@ -1,6 +1,7 @@
 # Civicflow
 
-*(Built for a hackathon and not maintained well enough.)*
+[![CI](https://github.com/sreecharan-desu/hack.civicflow/actions/workflows/ci.yml/badge.svg)](https://github.com/sreecharan-desu/hack.civicflow/actions/workflows/ci.yml)
+[![License: BSL-1.0](https://img.shields.io/badge/license-BSL--1.0-blue.svg)](LICENSE)
 
 Civicflow prepares public monthly Aadhaar enrolment and update extracts for district comparison. It publishes a Power BI report, keeps the cleaned tables private, and exposes a slim authenticated API.
 
@@ -33,9 +34,33 @@ python scripts/check_data_quality.py
 
 Outputs go under `data/`, which is never served, committed or deployed. Do not use this local path to write the `dataset-raw` or `dataset-latest` releases.
 
+To run in Docker instead (leave the secrets in `.env` blank for the public pages only):
+
+```bash
+cp .env.example .env
+docker compose up --build
+```
+
+## API
+
+`/api/health` is public. Every dataset route needs the client key in the `x-api-key` header; query-string keys are rejected.
+
+| Route | Returns |
+| --- | --- |
+| `GET /api/health` | Status and running mode (`demo` or `ready`) |
+| `GET /api/datasets/{name}` | Cleaned CSV: `biometric`, `demographic`, `enrollment`, or `master` |
+| `GET /api/datasets/raw/{name}` | Raw CSV: `biometric`, `demographic`, or `enrollment` |
+| `GET /api/integration/powerbi` | Cleaned master CSV for Power BI |
+
+```bash
+curl -H "x-api-key: $CLIENT_API_KEY" -o master.csv http://127.0.0.1:8000/api/datasets/master
+```
+
+The dataset routes also need `GH_PAT` with read access to the private storage repository.
+
 ## Deploy
 
-The Vercel project that serves this repository is `uidai-daily-data-sync`. Production is the custom domain above.
+The Vercel project that serves this repository is `uidai-daily-data-sync`. Set the variables below in that project.
 
 Vercel hosts the public site and the slim FastAPI process. The homepage, report, and notes are static files in `public/`. They stay available even when dataset credentials are absent. In that case the API starts in demo mode: `/api/health` returns `mode: demo`, and CSV routes stay closed.
 
@@ -51,7 +76,7 @@ Vercel hosts the public site and the slim FastAPI process. The homepage, report,
 - Raw and master CSVs
 - GitHub Actions jobs that write `dataset-raw` and `dataset-latest`
 
-Those jobs need a long-lived runner, a data.gov.in key, and write access to the private storage repository. A Vercel function is the wrong place for that work: the extracts are large, the jobs run for minutes, and the CSV payload does not belong in a serverless bundle.
+The workflows run only while they are enabled under the repository's Actions tab and their secrets are set. Those jobs need a long-lived runner, a data.gov.in key, and write access to the private storage repository. A Vercel function is the wrong place for that work: the extracts are large, the jobs run for minutes, and the CSV payload does not belong in a serverless bundle.
 
 This repository streams private GitHub release assets. The earlier architecture drawing that showed a Cloudflare R2 bucket and signed URLs is not implemented here.
 
@@ -88,8 +113,17 @@ main.py     alternate FastAPI entry point
 
 ```bash
 ruff check .
+ruff format --check .
 pytest -q
 ```
+
+CI runs the same commands on Python 3.11 and 3.12.
+
+## Contributing and security
+
+- [Contributing guide](CONTRIBUTING.md) and [code of conduct](CODE_OF_CONDUCT.md)
+- [Changelog](CHANGELOG.md)
+- [Security policy](SECURITY.md), including the [notice about a credential in git history](docs/security-remediation.md)
 
 ## License
 
