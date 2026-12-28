@@ -5,15 +5,21 @@ on:
     - cron: '0 0 1 * *' # Run on 1st of every month at 00:00 UTC
   workflow_dispatch:
 
+# Release uploads go to the storage repository with GH_PAT, not GITHUB_TOKEN.
+permissions:
+  contents: read
+
 jobs:
   download-and-upload:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.11'
           cache: 'pip'

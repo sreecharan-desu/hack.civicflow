@@ -15,6 +15,14 @@ Please don't open a public issue for security problems. Report them privately wi
 
 Include the affected route or script, steps to reproduce, and the impact you see. You should get a reply within a week, and we'll keep you posted while a fix is prepared.
 
+## Known exposure in git history
+
+A MongoDB Atlas connection string with credentials was committed to `.env.example` and is still readable in git history. Treat it as compromised. The rotation steps are in [docs/security-remediation.md](docs/security-remediation.md).
+
+## Handling secrets
+
+Keep real values in `.env` (git-ignored), GitHub Actions secrets, or Vercel environment variables. `.env.example` lists variable names only, and a test fails if a secret variable there is given a value.
+
 ## Scope
 
 Of particular interest:

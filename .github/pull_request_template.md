@@ -2,7 +2,7 @@
 
 ## How was it tested?
 
-- [ ] `ruff check .` succeeds
+- [ ] `ruff check .` and `ruff format --check .` succeed
 - [ ] `pytest -q` succeeds
 - [ ] Local dashboard still opens at `/dashboard` without production secrets
 - [ ] Tests use synthetic fixtures only (no data.gov.in calls, no `dataset-raw` / `dataset-latest` writes)
